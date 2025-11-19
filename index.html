@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STORM (SEGURAR A ONDA) Engine - Enduring Adversity</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* Slate grey for storm atmosphere */
+        }
+        /* Custom styles for line clamping on the cards */
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        /* Gradient for the Storm Title */
+        .storm-gradient {
+            background-image: linear-gradient(45deg, #475569, #0f172a); /* Slate to Dark Blue */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom style for active option selection */
+        .option-active {
+            box-shadow: 0 0 0 3px #64748b; /* Slate ring effect */
+            background-color: #e2e8f0 !important;
+            border-color: #475569 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header id="app-header" class="bg-slate-800 shadow-xl p-4 sticky top-0 z-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 id="home-link-header" class="text-2xl font-extrabold text-white tracking-widest cursor-pointer hover:text-blue-300 transition duration-300">
+                STORM (SEGURAR A ONDA) Engine <span class="text-blue-300">⛈️</span>
+            </h1>
+            <nav class="space-x-4">
+                <button id="home-link-nav" class="text-white font-medium hover:text-blue-300 transition duration-300 focus:outline-none">
+                    Home / Modules
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-content" class="container mx-auto flex-grow p-4 sm:p-6 lg:p-8">
+        <!-- Content will be injected here by JavaScript -->
+        <div class="text-center p-12 text-gray-500">Initializing STORM (SEGURAR A ONDA) Engine...</div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 p-4 mt-12">
+        <div class="container mx-auto text-center text-white text-sm">
+            (2025 @ STORM (SEGURAR A ONDA) Engine by Daby) - Resilience in Chaos.
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. DATA STRUCTURES ---
+
+        const lessons = [
+            {
+                id: 1,
+                role: 'Big Tech CEO',
+                level: 'Executivo Global',
+                title: 'The Monopoly Siege: Antitrust & AI "Code Red"',
+                description: 'Navigate the massive **storm** (*estar na berlinda*) of facing a huge lawsuit to break up your company while also fighting a new AI war. This is about maintaining corporate stability when the very foundation is shaking.',
+                kpis: [
+                    { name: 'Storm Metric: Regulatory Compliance Stamina', description: 'Measures the organization\'s ability to absorb massive legal pressure without halting product operations (*aguentar a pressão jurídica*).' },
+                    { name: 'Storm Metric: Innovation Confidence Index', description: 'Tracks investor and employee belief in the future product pipeline despite current negative headlines (*não deixar a peteca cair*).' },
+                ],
+                scenario: {
+                    title: 'The Search Giant\'s Dilemma: The CEO\'s Defense',
+                    steps: [
+                        { id: 1, title: 'The Double Whammy', content: 'A judge rules the company is a monopoly, and a rival releases a superior AI model. The CEO is in the eye of the hurricane (*no olho do furacão*). Stock tanks.', imageAlt: 'Stock chart dropping with gavel icon' },
+                        { id: 2, title: 'Compartmentalization', content: 'The CEO separates the legal battle from the product teams. He builds a firewall (*uma blindagem*) so engineers can focus on AI, not the DOJ. He chooses to **weather** the legal storm while attacking the tech challenge.', imageAlt: 'Wall separating a storm from a lab' },
+                        { id: 3, title: 'The "Code Red" Rally', content: 'He rallies the company around a singular mission: survival through innovation. He acknowledges the threat (*o bicho pegou*) but reframes it as a defining moment.', imageAlt: 'CEO speaking to a crowd' },
+                        { id: 4, title: 'Stabilization', content: 'The legal appeals will take years. The new AI model launches successfully. The CEO successfully **weathered the storm** (*segurou a onda*) by preventing panic from paralyzing execution.', imageAlt: 'Ship sailing through rough waters' },
+                    ],
+                },
+                exercise: [
+                    {
+                        id: 1,
+                        text: "When facing an existential regulatory threat combined with a competitive crisis, what is the CEO's priority to **weather the storm**?",
+                        options: ["Publicly attacking the judge and competitors (Escalation)", "Freezing all product launches until the lawsuit ends (Paralysis)", "Compartmentalizing the legal threat to protect the operational core (Stabilization / 'Blindar a operação')", "Selling off core assets immediately (Surrender)"],
+                        correctAnswerIndex: 2,
+                        explanation: "Survival requires isolating the contagion. You **weather the storm** (*segura a onda*) by ensuring the legal battle doesn't stop the engineers from building the future.",
+                    },
+                ],
+            },
+            {
+                id: 2,
+                role: 'Political Strategist',
+                level: 'Líder Público',
+                title: 'The Public Hailstorm: Scandal & Outcry',
+                description: 'Analyze the art of **weathering the storm** (*ficar no olho do furacão*) during a media scandal or public outcry. This requires standing firm, controlling the narrative, and waiting for the news cycle to shift.',
+                kpis: [
+                    { name: 'Storm Metric: Narrative Shielding', description: 'Measures the effectiveness of defensive messaging in deflecting attacks and protecting the core reputation (*blindagem*).' },
+                    { name: 'Storm Metric: Base Consolidation', description: 'Tracks the retention of core supporters. In a storm, you don\'t try to win new people; you hold onto your base (*segurar a base*).' },
+                ],
+                scenario: {
+                    title: 'The Leak Crisis: The Senator’s Stand',
+                    steps: [
+                        { id: 1, title: 'The Outbreak', content: 'A damaging story leaks. The media storm is immediate and fierce. The Senator is in the eye of the hurricane (*no olho do furacão*).', imageAlt: 'Microphones surrounding a person' },
+                        { id: 2, title: 'Standing Firm', content: 'Instead of hiding, he addresses the issue with a controlled statement, refusing to be baited. He is **weathering** (*segurando*) the initial impact.', imageAlt: 'Rock in the middle of crashing waves' },
+                        { id: 3, title: 'Waiting it Out', content: 'He knows the news cycle is fast. He keeps his head down, focuses on policy work, and lets the storm rage around him (*deixa a poeira baixar*).', imageAlt: 'Hourglass sand running out' },
+                        { id: 4, title: 'The Clearing', content: 'A new story takes the headlines. He emerged bruised but standing. He successfully **weathered the storm** (*sobreviveu ao temporal*).', imageAlt: 'Sky clearing up' },
+                    ],
+                },
+                exercise: [
+                    {
+                        id: 1,
+                        text: "What is the key to **weathering** (*sobreviver a*) a media scandal?",
+                        options: ["Attacking every journalist (Escalation)", "Resigning immediately (Surrender)", "Maintaining composure and waiting for the news cycle to shift (Endurance / 'Ter sangue frio')", "Panicking and changing stories (Collapse)"],
+                        correctAnswerIndex: 2,
+                        explanation: "Media storms are intense but often short. **Weathering the storm** (*ter sangue frio*) involves enduring the noise without making fatal mistakes until the attention shifts.",
+                    },
+                ],
+            },
+            {
+                id: 3,
+                role: 'Crisis Manager',
+                level: 'Especialista em Risco',
+                title: 'The Contagion: "The Files" Unsealed',
+                description: 'Manage the radioactive **storm** (*o vazamento tóxico*) of a massive document release involving high-profile associates (e.g., The Epstein List). This is about surviving "guilt by association" and managing catastrophic reputational fallout.',
+                kpis: [
+                    { name: 'Storm Metric: Association Distancing Rate', description: 'Measures the speed and credibility with which a client is distinguished from the core scandal (*sair de perto da explosão*).' },
+                    { name: 'Storm Metric: Legal Shielding Integrity', description: 'Tracks the ability to prevent reputational damage from becoming criminal liability (*segurar o rojão*).' },
+                ],
+                scenario: {
+                    title: 'The Court Order: Containing the Fallout',
+                    steps: [
+                        { id: 1, title: 'The Unsealing', content: 'A court orders the release of names. The media frenzy is instant. Clients are terrified that "The List" will ruin them (*caiu a casa*).', imageAlt: 'Gavel hitting a stack of documents' },
+                        { id: 2, title: 'Triage and Silence', content: 'The Crisis Manager advises total silence for those with minor mentions. Speaking only fuels the fire. The strategy is to **weather the storm** (*ficar na moita*) until facts emerge.', imageAlt: 'Person with finger on lips' },
+                        { id: 3, title: 'The Distraction', content: 'For those heavily implicated, a counter-narrative is deployed, focusing on lack of direct involvement. It\'s about muddying the waters to survive the wave (*confundir para sobreviver*).', imageAlt: 'Ink spreading in water' },
+                        { id: 4, title: 'Survival of the Quiet', content: 'The news cycle moves on to the next scandal. Those who panicked and spoke were destroyed. Those who **weathered the storm** in silence survived.', imageAlt: 'Person walking away from a fire' },
+                    ],
+                },
+                exercise: [
+                    {
+                        id: 1,
+                        text: "In a 'Guilt by Association' crisis (like a leaked list), what is often the best strategy to **weather the storm**?",
+                        options: ["Holding a press conference to explain every detail (Oxygen to the Fire)", "Strategic Silence and strictly legal responses (Starving the Story / 'Não dar palco')", "Attacking the victims (Moral Suicide)", "Fleeing the country (Admission of Guilt)"],
+                        correctAnswerIndex: 1,
+                        explanation: "In a reputational storm based on association, engaging often validates the accusation. **Weathering the storm** (*não dar palco*) often means starving the story of oxygen until the public loses interest.",
+                    },
+                ],
+            },
+        ];
+
+        // --- 2. GLOBAL STATE AND NAVIGATION ---
+        const AppState = {
+            currentPageId: null, // null for Home, ID for Lesson Detail
+            scenarioSteps: {} // Stores the current step for each lesson ID
+        };
+
+        const appContent = document.getElementById('app-content');
+
+        // --- 3. RENDERING FUNCTIONS ---
+
+        const renderIdiomDefinition = () => {
+            return `
+                <section class="bg-blue-50 p-6 rounded-xl shadow-lg border-l-4 border-blue-600 mb-8">
+                    <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                        <div class="text-5xl bg-white p-4 rounded-full shadow-sm">⛈️</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">
+                                Idiom Deep Dive: "Weather the Storm"
+                            </h3>
+                            <p class="text-gray-700 text-lg mb-2">
+                                <strong>Meaning:</strong> To endure a difficult situation or crisis without being harmed or destroyed.
+                            </p>
+                            <p class="text-gray-600 italic mb-4 text-sm">
+                                Origin: Nautical. A ship "weathers" a storm by riding out the wind and waves until the sky clears, rather than trying to sail against them. It implies survival, not necessarily conquering.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                                <div class="bg-white p-3 rounded border border-blue-200 hover:shadow-md transition-shadow">
+                                    <span class="block text-xs font-bold text-blue-500 uppercase">Portuguese Equivalent 1</span>
+                                    <span class="text-lg font-semibold text-slate-800">Segurar a Onda</span>
+                                    <span class="block text-sm text-gray-500">"Hold the wave" - To handle pressure or a tough situation without breaking.</span>
+                                </div>
+                                <div class="bg-white p-3 rounded border border-blue-200 hover:shadow-md transition-shadow">
+                                    <span class="block text-xs font-bold text-blue-500 uppercase">Portuguese Equivalent 2</span>
+                                    <span class="text-lg font-semibold text-slate-800">Aguentar o Tranco</span>
+                                    <span class="block text-sm text-gray-500">"Withstand the jolt" - To endure a heavy impact, difficulty, or sudden trouble.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        };
+
+        const renderHowToUse = () => {
+             return `
+                <section class="bg-slate-200 p-6 rounded-xl shadow-inner border border-slate-400 mt-8">
+                    <h3 class="text-3xl font-extrabold text-slate-800 mb-4 flex items-center">
+                        <span class="mr-3 text-4xl">⚓</span> Applying the Strategy
+                    </h3>
+                    <p class="text-lg text-slate-700 mb-6 font-semibold">
+                        Sometimes, success isn't about growth; it's about not sinking. This engine teaches you survival strategies.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-4 rounded-lg shadow-md border-t-4 border-slate-600">
+                            <h4 class="font-bold text-xl text-slate-800 mb-2">1. Recognize the Front (O Tempo Fechou)</h4>
+                            <p class="text-gray-600 text-sm">Acknowledge you are in a storm. Denial is the fastest way to sink.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md border-t-4 border-blue-500">
+                            <h4 class="font-bold text-xl text-blue-800 mb-2">2. Batten Down (Trancar Tudo)</h4>
+                            <p class="text-gray-600 text-sm">Use the **Storm Metrics** to focus on conservation. Stop expansion. Protect the core.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-md border-t-4 border-indigo-600">
+                            <h4 class="font-bold text-xl text-indigo-800 mb-2">3. Ride it Out (Segurar a Onda)</h4>
+                            <p class="text-gray-600 text-sm">The goal isn't to win today; it's to be still standing tomorrow (*estar de pé amanhã*).</p>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        const renderHome = () => {
+            const lessonCards = lessons.map(lesson => {
+                let borderColor = 'border-slate-500';
+                let badgeBg = 'bg-slate-300';
+                let badgeText = 'text-slate-800';
+
+                if (lesson.level === 'Executivo Global' || lesson.level === 'Líder Público') {
+                    borderColor = 'border-red-600';
+                    badgeBg = 'bg-red-100';
+                    badgeText = 'text-red-800';
+                } else if (lesson.level === 'Especialista em Risco') {
+                    borderColor = 'border-indigo-500';
+                    badgeBg = 'bg-indigo-100';
+                    badgeText = 'text-indigo-800';
+                }
+
+                return `
+                    <div data-id="${lesson.id}" class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border-t-4 ${borderColor} cursor-pointer lesson-card">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">${lesson.role}</h3>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full shadow-sm ${badgeBg} ${badgeText}">
+                                ${lesson.level}
+                            </span>
+                        </div>
+                        <h4 class="text-lg font-medium text-gray-700 mb-3">${lesson.title}</h4>
+                        <p class="text-sm text-gray-600 mb-4 line-clamp-3">${lesson.description}</p>
+                        <div class="text-xs font-semibold text-slate-700 flex items-center mt-2">
+                            Weather this Storm (*Segurar essa Onda*) &rarr;
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            appContent.innerHTML = `
+                <div class="space-y-8">
+                    <header class="text-center py-8 bg-white rounded-xl shadow-md border-b-4 border-slate-600">
+                        <h2 class="text-5xl font-black mb-2 storm-gradient">
+                            STORM (SEGURAR A ONDA) Engine ⛈️
+                        </h2>
+                        <p class="text-xl text-gray-600">
+                            Strategies for endurance, grit, and survival in the face of overwhelming adversity.
+                        </p>
+                    </header>
+
+                    ${renderIdiomDefinition()}
+                    ${renderHowToUse()}
+                    
+                    <h3 class="text-3xl font-bold text-gray-700 border-b pb-2 mt-12">Select Your Storm (*Sua Tormenta*)</h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${lessonCards}
+                    </div>
+                </div>
+            `;
+
+            document.querySelectorAll('.lesson-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const id = parseInt(card.getAttribute('data-id'));
+                    navigateTo(id);
+                });
+            });
+        };
+
+        const renderLessonDetail = (lesson) => {
+            const kpiList = lesson.kpis.map((kpi, index) => `
+                <div key="${index}" class="p-4 border border-slate-300 rounded-lg bg-white shadow-sm">
+                    <p class="font-semibold text-lg text-gray-900 flex items-center">
+                        <span class="text-blue-600 mr-2 text-2xl">⚓</span> ${kpi.name}
+                    </p>
+                    <p class="text-sm text-gray-600 mt-1">${kpi.description}</p>
+                </div>
+            `).join('');
+
+            appContent.innerHTML = `
+                <div class="space-y-10">
+                    <button id="back-to-list-btn" class="text-slate-700 hover:text-slate-900 transition duration-200 flex items-center mb-6">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Back to Safety
+                    </button>
+                    
+                    <header class="text-center py-6 bg-slate-800 text-white rounded-xl shadow-xl">
+                        <p class="text-sm font-light uppercase opacity-80">${lesson.role} | Level ${lesson.level}</p>
+                        <h2 class="text-3xl font-black mt-1 mb-2">${lesson.title}</h2>
+                        <p class="text-lg font-medium opacity-90 mx-auto max-w-3xl">
+                            ${lesson.description}
+                        </p>
+                    </header>
+
+                    <div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-blue-500">
+                        <h3 class="text-2xl font-bold text-gray-700 mb-4">Storm (*Tempestade*) Metrics</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${kpiList}
+                        </div>
+                    </div>
+
+                    <div id="scenario-container"></div>
+                    <div id="exercise-container"></div>
+                </div>
+            `;
+
+            document.getElementById('back-to-list-btn').addEventListener('click', () => navigateTo(null));
+
+            renderScenarioStepper(lesson);
+            renderExercise(lesson);
+        };
+
+        const renderScenarioStepper = (lesson) => {
+            const container = document.getElementById('scenario-container');
+            const lessonId = lesson.id;
+            
+            if (AppState.scenarioSteps[lessonId] === undefined) {
+                AppState.scenarioSteps[lessonId] = 0;
+            }
+            let currentStep = AppState.scenarioSteps[lessonId];
+            const totalSteps = lesson.scenario.steps.length;
+            const currentStepData = lesson.scenario.steps[currentStep];
+            const progress = ((currentStep + 1) / totalSteps) * 100;
+
+            container.innerHTML = `
+                <div class="bg-white p-6 rounded-xl shadow-xl border border-gray-200">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-700">Navigating the Storm: ${lesson.scenario.title}</h3>
+                    <p class="text-sm text-gray-500 italic mb-4">A guide to survival (*guia de sobrevivência*).</p>
+                    
+                    <div class="mb-6">
+                        <div class="h-2 bg-gray-200 rounded-full">
+                            <div class="h-2 bg-blue-600 rounded-full transition-all duration-500" style="width: ${progress}%"></div>
+                        </div>
+                        <p class="text-right text-sm text-gray-600 mt-1">Phase ${currentStep + 1} of ${totalSteps}</p>
+                    </div>
+                    
+                    <div class="p-4 bg-slate-100 border-l-4 border-slate-600 rounded-lg mb-6">
+                        <h4 class="text-xl font-bold mb-3 text-gray-800">${currentStepData.title}</h4>
+                        <p class="text-gray-700 whitespace-pre-line leading-relaxed">${currentStepData.content}</p>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button id="prev-step-btn" 
+                            class="px-4 py-2 rounded-full font-medium transition duration-300 shadow-md text-sm ${currentStep === 0 ? 'bg-gray-300 text-gray-500 cursor-not-allowed' : 'bg-slate-700 text-white hover:bg-slate-800'}"
+                            ${currentStep === 0 ? 'disabled' : ''}>
+                            &larr; Previous
+                        </button>
+                        <button id="next-step-btn" 
+                            class="px-4 py-2 rounded-full font-medium transition duration-300 shadow-md text-sm ${currentStep === totalSteps - 1 ? 'bg-blue-500 text-white cursor-not-allowed' : 'bg-blue-600 text-white hover:bg-blue-700'}"
+                            ${currentStep === totalSteps - 1 ? 'disabled' : ''}>
+                            ${currentStep === totalSteps - 1 ? 'Storm Weathered!' : 'Next Phase \u2192'}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('prev-step-btn').addEventListener('click', () => {
+                AppState.scenarioSteps[lessonId] = Math.max(currentStep - 1, 0);
+                renderScenarioStepper(lesson);
+            });
+            document.getElementById('next-step-btn').addEventListener('click', () => {
+                AppState.scenarioSteps[lessonId] = Math.min(currentStep + 1, totalSteps - 1);
+                renderScenarioStepper(lesson);
+            });
+        };
+
+        const renderExercise = (lesson) => {
+            const container = document.getElementById('exercise-container');
+            const lessonId = lesson.id;
+            const questions = lesson.exercise;
+
+            if (!AppState.exerciseState) AppState.exerciseState = {};
+            if (!AppState.exerciseState[lessonId]) {
+                AppState.exerciseState[lessonId] = {
+                    selectedAnswers: Array(questions.length).fill(null),
+                    submitted: false
+                };
+            }
+
+            let state = AppState.exerciseState[lessonId];
+            const score = questions.filter((q, i) => state.selectedAnswers[i] === q.correctAnswerIndex).length;
+            const isComplete = state.selectedAnswers.every(a => a !== null);
+            
+            const handleSelect = (qIndex, aIndex) => {
+                if (state.submitted) return;
+                state.selectedAnswers[qIndex] = aIndex;
+                renderExercise(lesson); 
+            };
+
+            const handleSubmit = () => {
+                state.submitted = true;
+                renderExercise(lesson);
+                document.getElementById('exercise-results')?.scrollIntoView({ behavior: 'smooth' });
+            };
+
+            const handleReset = () => {
+                state.submitted = false;
+                state.selectedAnswers = Array(questions.length).fill(null);
+                renderExercise(lesson); 
+            };
+
+            const scoreDisplay = state.submitted ? `
+                <div id="exercise-results" class="p-4 mb-6 bg-blue-100 border-l-4 border-blue-500 text-blue-900 font-bold text-lg rounded-md">
+                    Analysis Result: ${score}/${questions.length}. Resilience (*Resiliência*) is key to **Weathering the Storm**!
+                </div>
+            ` : '';
+
+            const questionMarkup = questions.map((q, qIndex) => {
+                const optionsMarkup = q.options.map((option, aIndex) => {
+                    let optionClasses = '';
+                    let prefix = '';
+                    const isSelected = state.selectedAnswers[qIndex] === aIndex;
+                    const isCorrect = q.correctAnswerIndex === aIndex;
+                    
+                    if (!state.submitted) {
+                        optionClasses = isSelected ? 'option-active' : 'hover:bg-slate-200 cursor-pointer';
+                    } else {
+                        if (isCorrect) {
+                            optionClasses = 'bg-green-100 border-green-500 font-bold';
+                            prefix = '✅ ';
+                        } else if (isSelected) {
+                            optionClasses = 'bg-red-100 border-red-500 font-bold opacity-70';
+                            prefix = '❌ ';
+                        } else {
+                            optionClasses = 'bg-gray-100 opacity-50';
+                        }
+                    }
+
+                    return `
+                        <div 
+                            class="p-3 border rounded-lg transition duration-200 text-sm option-select ${optionClasses}"
+                            data-qindex="${qIndex}" 
+                            data-aindex="${aIndex}"
+                            ${state.submitted ? 'style="pointer-events: none;"' : ''}
+                        >
+                            ${prefix}${option}
+                        </div>
+                    `;
+                }).join('');
+
+                const explanationMarkup = state.submitted ? `
+                    <div class="mt-3 text-sm p-3 bg-slate-100 border-l-2 border-blue-500 rounded-br-lg rounded-bl-lg">
+                        <p class="font-bold text-blue-700">Storm Insight (*Lição da Tormenta*):</p>
+                        <p class="text-gray-600">${q.explanation}</p>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="mb-8 p-4 border border-gray-200 rounded-lg bg-white shadow-sm">
+                        <p class="font-semibold mb-3 text-lg text-gray-800">
+                            ${qIndex + 1}. ${q.text}
+                        </p>
+                        <div class="space-y-2">
+                            ${optionsMarkup}
+                        </div>
+                        ${explanationMarkup}
+                    </div>
+                `;
+            }).join('');
+            
+            const buttonMarkup = !state.submitted ? `
+                <button
+                    id="submit-quiz-btn"
+                    class="w-full bg-slate-700 text-white font-bold py-3 rounded-lg hover:bg-slate-800 transition duration-300 ${!isComplete ? 'disabled:bg-gray-400 disabled:cursor-not-allowed' : 'shadow-md'}"
+                    ${!isComplete ? 'disabled' : ''}
+                >
+                    Verify Survival Skills
+                </button>
+            ` : `
+                <button
+                    id="reset-quiz-btn"
+                    class="w-full bg-blue-500 text-white font-bold py-3 rounded-lg hover:bg-blue-600 transition duration-300 shadow-md"
+                >
+                    Re-Evaluate Storm
+                </button>
+            `;
+
+            container.innerHTML = `
+                <div class="mt-8 p-6 bg-white rounded-xl shadow-lg border-t-4 border-slate-400">
+                    <h3 class="text-3xl font-extrabold text-gray-700 mb-6 border-b pb-2">
+                        Test Your Endurance ⚓
+                    </h3>
+                    ${scoreDisplay}
+                    ${questionMarkup}
+                    ${buttonMarkup}
+                </div>
+            `;
+
+            document.querySelectorAll('.option-select').forEach(optionDiv => {
+                optionDiv.addEventListener('click', (e) => {
+                    const qIndex = parseInt(optionDiv.getAttribute('data-qindex'));
+                    const aIndex = parseInt(optionDiv.getAttribute('data-aindex'));
+                    handleSelect(qIndex, aIndex);
+                });
+            });
+
+            if (document.getElementById('submit-quiz-btn')) {
+                document.getElementById('submit-quiz-btn').addEventListener('click', handleSubmit);
+            }
+            if (document.getElementById('reset-quiz-btn')) {
+                document.getElementById('reset-quiz-btn').addEventListener('click', handleReset);
+            }
+        };
+
+        // --- 4. NAVIGATION & INIT ---
+
+        const navigateTo = (id) => {
+            AppState.currentPageId = id;
+            window.scrollTo(0, 0);
+
+            if (id === null) {
+                renderHome();
+            } else {
+                const lesson = lessons.find(l => l.id === id);
+                if (lesson) {
+                    renderLessonDetail(lesson);
+                } else {
+                    appContent.innerHTML = `<div class="text-center p-12 text-red-500 text-xl">Module not found.</div>`;
+                }
+            }
+        };
+
+        window.onload = () => {
+            document.getElementById('home-link-header').addEventListener('click', () => navigateTo(null));
+            document.getElementById('home-link-nav').addEventListener('click', () => navigateTo(null));
+            navigateTo(null);
+        };
+    </script>
+</body>
+</html>
